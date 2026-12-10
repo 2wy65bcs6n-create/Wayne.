@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WAYNE ATHLETICS" />
+  <meta name="theme-color" content="#0A0A0C" />
+  <title>WAYNE ATHLETICS — Personal Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0A0A0C;
+      --bg-charcoal: #121316;
+      --bg-slate: #181A1F;
+      --bg-elevated: #1F2228;
+      --gold-primary: #C5A059;
+      --gold-bright: #DFC080;
+      --bronze-muted: #8C6D3F;
+      --gold-tint: rgba(197, 160, 89, 0.12);
+      --border-hairline: rgba(197, 160, 89, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #F2EFE9;
+      --text-secondary: #9A9893;
+      --text-muted: #62605C;
+      --success: #5E8C6A;
+      --danger: #A64B4B;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100dvh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle ambient architectural vignette */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.06) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(140, 109, 63, 0.05) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(82px + var(--safe-bottom));
+    }
+
+    /* Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 10, 12, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .crest {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--gold-primary);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(197,160,89,0.18), transparent 70%);
+      flex-shrink: 0;
+    }
+
+    .crest svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--gold-primary);
+      fill: none;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-charcoal);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--gold-primary);
+      background: var(--bg-slate);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #C5A059 0%, #9E7B3C 100%);
+      color: #0A0A0C;
+      border-color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #DFC080 0%, #B38E4A 100%);
+      box-shadow: 0 0 20px rgba(197, 160, 89, 0.25);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .btn-danger {
+      border-color: rgba(166, 75, 75, 0.45);
+      color: #D47A7A;
+      background: rgba(166, 75, 75, 0.08);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.7rem;
+    }
+
+    /* Main Content Container */
+    .main-view {
+      padding: 20px;
+      flex: 1;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: linear-gradient(180deg, var(--bg-charcoal) 0%, #0F1013 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .card-gold {
+      border-color: var(--border-hairline);
+      box-shadow: inset 0 1px 0 rgba(197, 160, 89, 0.12);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      font-weight: 500;
+    }
+
+    /* Alfred Briefing Banner */
+    .briefing-card {
+      background: linear-gradient(135deg, rgba(24, 26, 31, 0.95), rgba(14, 15, 18, 0.98));
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--gold-primary);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .briefing-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--text-primary);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Metric Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-unit {
+      font-size: 0.78rem;
+      color: var(--gold-primary);
+      margin-left: 3px;
+      font-weight: 400;
+    }
+
+    .stat-delta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-family: var(--font-mono);
+    }
+
+    /* Forms & Inputs */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-row-3 {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .mono-input {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    /* Active Session & Set Logger */
+    .rest-bar {
+      background: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      letter-spacing: 0.05em;
+    }
+
+    .timer-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .exercise-block {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .exercise-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .set-table-head, .set-row {
+      display: grid;
+      grid-template-columns: 42px 1fr 1fr 56px 36px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .set-table-head {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .set-num {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--gold-primary);
+      text-align: center;
+    }
+
+    .check-btn {
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-obsidian);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      transition: all 0.15s ease;
+    }
+
+    .check-btn.done {
+      background: rgba(94, 140, 106, 0.22);
+      border-color: var(--success);
+      color: #9ED4AC;
+    }
+
+    /* Lists & Pills */
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      color: var(--gold-primary);
+      background: var(--gold-tint);
+    }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      margin-bottom: 16px;
+    }
+
+    .seg-btn {
+      padding: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-slate);
+      color: var(--gold-primary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* Physique Photo Grid & Comparison */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .photo-card {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-meta {
+      padding: 9px 10px;
+      font-size: 0.74rem;
+    }
+
+    .compare-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .compare-slot {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .compare-slot img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* SVG Chart Container */
+    .chart-wrap {
+      width: 100%;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(12, 13, 16, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-hairline);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .bottom-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .nav-item svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+    }
+
+    .nav-item span {
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .nav-item.active {
+      color: var(--gold-primary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--gold-primary);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      max-height: 85dvh;
+      overflow-y: auto;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-primary);
+      color: var(--text-primary);
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">TELEMETRY SAVED</div>
+
+  <div class="app-shell">
+    <!-- Top Command Bar -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="1.6">
+            <path d="M12 2L4 6v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4z"/>
+            <path d="M8.5 11l3.5 3 3.5-3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">WAYNE ATHLETICS</div>
+          <div class="brand-sub">Private Telemetry &amp; Conditioning</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-sm btn-ghost" onclick="openSetupModal()">iPhone Install</button>
+        <button class="btn btn-sm btn-gold" onclick="startQuickSession()">Start Workout</button>
+      </div>
+    </header>
+
+    <main class="main-view">
+      <!-- 1. COMMAND DASHBOARD -->
+      <section id="view-dashboard" class="view-panel active">
+        <div class="briefing-card">
+          <div class="eyebrow">System Briefing // Local Vault Active</div>
+          <div id="alfred-briefing" class="briefing-text">
+            "All systems calibrated and awaiting your first session, sir. Your records remain strictly local on this device."
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Current Mass</div>
+            <div class="stat-value"><span id="dash-weight">—</span><span class="stat-unit" id="dash-weight-unit">kg</span></div>
+            <div class="stat-delta" id="dash-weight-delta">No weigh-in logged</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Sessions Logged</div>
+            <div class="stat-value" id="dash-sessions">0</div>
+            <div class="stat-delta" id="dash-last-session">Awaiting deployment</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Volume</div>
+            <div class="stat-value"><span id="dash-volume">0</span><span class="stat-unit">kg</span></div>
+            <div class="stat-delta">Cumulative tonnage</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Peak Records</div>
+            <div class="stat-value" id="dash-prs">0</div>
+            <div class="stat-delta">Tracked movements</div>
+          </div>
+        </div>
+
+        <div class="card card-gold">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">Immediate Deployment</div>
+              <h2 class="section-title">Initiate Training Protocol</h2>
+            </div>
+            <button class="btn btn-gold" onclick="startQuickSession()">+ Blank Session</button>
+          </div>
+          <div id="dash-routines-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">Recent Telemetry</div>
+              <h2 class="section-title">Latest Sessions</h2>
+            </div>
+            <button class="btn btn-sm btn-ghost" onclick="switchTab('records')">Full Archive</button>
+          </div>
+          <div id="dash-recent-sessions"></div>
+        </div>
+      </section>
+
+      <!-- 2. ACTIVE WORKOUT SESSION -->
+      <section id="view-session" class="view-panel">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Live Telemetry</div>
+            <h2 class="section-title" id="session-title-heading">Active Training Session</h2>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-sm btn-danger" onclick="discardSession()">Discard</button>
+            <button class="btn btn-sm btn-gold" onclick="completeSession()">Finish &amp; Save</button>
+          </div>
+        </div>
+
+        <!-- Rest Timer Bar -->
+        <div class="rest-bar">
+          <div>
+            <div class="eyebrow">Recovery Countdown</div>
+            <div class="timer-display" id="rest-timer-display">01:30</div>
+          </div>
+          <div class="timer-presets">
+            <button class="btn btn-sm" onclick="startRestTimer(60)">60s</button>
+            <button class="btn btn-sm" onclick="startRestTimer(90)">90s</button>
+            <button class="btn btn-sm" onclick="startRestTimer(120)">120s</button>
+            <button class="btn btn-sm" onclick="startRestTimer(180)">180s</button>
+            <button class="btn btn-sm btn-ghost" onclick="stopRestTimer()">Stop</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="form-row form-row-2">
+            <div>
+              <label class="field-label">Session Designation</label>
+              <input type="text" id="active-session-name" placeholder="e.g., Upper Hypertrophy I" onchange="updateActiveSessionName(this.value)" />
+            </div>
+            <div>
+              <label class="field-label">Append Movement from Library</label>
+              <div style="display:flex; gap:8px;">
+                <select id="session-exercise-select"></select>
+                <button class="btn btn-gold" onclick="addExerciseToSession()">Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="active-exercises-container"></div>
+      </section>
+
+      <!-- 3. PROTOCOLS & EXERCISE LIBRARY -->
+      <section id="view-protocols" class="view-panel">
+        <div class="seg-tabs">
+          <button class="seg-btn active" id="seg-routines" onclick="switchProtocolSub('routines')">Custom Routines</button>
+          <button class="seg-btn" id="seg-library" onclick="switchProtocolSub('library')">Exercise Library</button>
+        </div>
+
+        <!-- Routines Builder -->
+        <div id="sub-routines">
+          <div class="card card-gold">
+            <div class="section-header">
+              <div>
+                <div class="eyebrow">Routine Architecture</div>
+                <h2 class="section-title">Assemble Custom Routine</h2>
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label class="field-label">Routine Title</label>
+                <input type="text" id="new-routine-name" placeholder="e.g., Chest &amp; Shoulders Protocol" />
+              </div>
+            </div>
+            <div class="form-row form-row-2">
+              <div>
+                <label class="field-label">Select Movement</label>
+                <select id="builder-exercise-select"></select>
+              </div>
+              <div>
+                <label class="field-label">Target Sets</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="number" id="builder-target-sets" value="3" min="1" max="12" class="mono-input" />
+                  <button class="btn" onclick="addExerciseToBuilder()">Include</button>
+                </div>
+              </div>
+            </div>
+            <div id="builder-draft-list" style="margin: 12px 0;"></div>
+            <button class="btn btn-gold" style="width:100%;" onclick="saveRoutine()">Save Protocol to Vault</button>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <div class="eyebrow">Saved Blueprints</div>
+                <h2 class="section-title">Your Routines</h2>
+              </div>
+            </div>
+            <div id="saved-routines-list"></div>
+          </div>
+        </div>
+
+        <!-- Exercise Library -->
+        <div id="sub-library" style="display:none;">
+          <div class="card card-gold">
+            <div class="section-header">
+              <div>
+                <div class="eyebrow">Movement Registry</div>
+                <h2 class="section-title">Register Exercise</h2>
+              </div>
+            </div>
+            <div class="form-row form-row-3">
+              <div>
+                <label class="field-label">Exercise Name</label>
+                <input type="text" id="new-ex-name" placeholder="e.g., Incline Dumbbell Press" />
+              </div>
+              <div>
+                <label class="field-label">Target Region</label>
+                <select id="new-ex-muscle">
+                  <option value="Chest">Chest</option>
+                  <option value="Back">Back</option>
+                  <option value="Shoulders">Shoulders</option>
+                  <option value="Arms">Arms</option>
+                  <option value="Legs">Legs</option>
+                  <option value="Core">Core</option>
+                  <option value="Conditioning">Conditioning</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Implement</label>
+                <select id="new-ex-equip">
+                  <option value="Barbell">Barbell</option>
+                  <option value="Dumbbell">Dumbbell</option>
+                  <option value="Cable">Cable</option>
+                  <option value="Machine">Machine</option>
+                  <option value="Bodyweight">Bodyweight</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-gold" style="width:100%;" onclick="addLibraryExercise()">Add to Exercise Library</button>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <div class="eyebrow">Registered Movements</div>
+                <h2 class="section-title">Exercise Vault (<span id="library-count">0</span>)</h2>
+              </div>
+            </div>
+            <div id="exercise-library-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. BIOMETRICS & PHYSIQUE VAULT -->
+      <section id="view-vault" class="view-panel">
+        <!-- Body Weight Logger -->
+        <div class="card card-gold">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">Biometric Telemetry</div>
+              <h2 class="section-title">Body Weight Log</h2>
+            </div>
+            <select id="weight-unit-select" style="width:auto; padding:6px 10px;" onchange="changeWeightUnit(this.value)">
+              <option value="kg">KG</option>
+              <option value="lbs">LBS</option>
+            </select>
+          </div>
+          <div class="form-row form-row-3">
+            <div>
+              <label class="field-label">Measured Mass (<span class="unit-label">kg</span>)</label>
+              <input type="number" step="0.1" id="bw-input" placeholder="e.g., 94.0" class="mono-input" />
+            </div>
+            <div>
+              <label class="field-label">Date</label>
+              <input type="date" id="bw-date" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button class="btn btn-gold" style="width:100%; height:41px;" onclick="logBodyWeight()">Record Mass</button>
+            </div>
+          </div>
+          <div id="bw-history-list" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Physique Photo Archive -->
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">Visual Progression // IndexedDB Local</div>
+              <h2 class="section-title">Physique Photo Archive</h2>
+            </div>
+          </div>
+          <div class="form-row form-row-3">
+            <div>
+              <label class="field-label">Select Image (Camera or Library)</label>
+              <input type="file" id="physique-file" accept="image/*" />
+            </div>
+            <div>
+              <label class="field-label">Pose / Angle</label>
+              <select id="physique-pose">
+                <option value="Front Relaxed">Front Relaxed</option>
+                <option value="Front Double Biceps">Front Double Biceps</option>
+                <option value="Side Profile">Side Profile</option>
+                <option value="Back Double Biceps">Back Double Biceps</option>
+                <option value="Legs">Legs</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Notes (Optional)</label>
+              <input type="text" id="physique-note" placeholder="e.g., Morning fasted" />
+            </div>
+          </div>
+          <button class="btn btn-gold" style="width:100%;" onclick="uploadPhysiquePhoto()">Archive Physique Photo</button>
+
+          <!-- Side-by-side comparison -->
+          <div id="photo-compare-section" style="margin-top:20px; display:none;">
+            <div class="eyebrow">Side-by-Side Comparison</div>
+            <div class="form-row form-row-2" style="margin-top:8px;">
+              <select id="compare-left-select" onchange="renderPhotoComparison()"></select>
+              <select id="compare-right-select" onchange="renderPhotoComparison()"></select>
+            </div>
+            <div class="compare-box" id="compare-display"></div>
+          </div>
+
+          <div id="physique-gallery" class="photo-grid"></div>
+        </div>
+      </section>
+
+      <!-- 5. RECORDS, CHARTS & ARCHIVE -->
+      <section id="view-records" class="view-panel">
+        <div class="card card-gold">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">Longitudinal Trajectory</div>
+              <h2 class="section-title">Body Weight Trend</h2>
+            </div>
+          </div>
+          <div id="weight-chart-container" class="chart-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">Strength Trajectory</div>
+              <h2 class="section-title">Lift Progression</h2>
+            </div>
+            <select id="chart-exercise-select" style="width:auto; max-width:200px;" onchange="renderStrengthChart()"></select>
+          </div>
+          <div id="strength-chart-container" class="chart-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">Hall of Records</div>
+              <h2 class="section-title">Personal Records (Max Load)</h2>
+            </div>
+          </div>
+          <div id="pr-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">Session Ledger</div>
+              <h2 class="section-title">Workout History</h2>
+            </div>
+          </div>
+          <div id="full-history-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">Data Sovereignty</div>
+              <h2 class="section-title">Backup &amp; Vault Controls</h2>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn" onclick="exportBackupJSON()">Export JSON Backup</button>
+            <label class="btn" style="cursor:pointer;">
+              Import JSON Backup
+              <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+            </label>
+            <button class="btn btn-danger" onclick="purgeAllData()">Purge All Local Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <div class="bottom-nav-inner">
+        <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Command</span>
+        </button>
+        <button class="nav-item" data-tab="session" onclick="switchTab('session')">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>Session</span>
+        </button>
+        <button class="nav-item" data-tab="protocols" onclick="switchTab('protocols')">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Protocols</span>
+        </button>
+        <button class="nav-item" data-tab="vault" onclick="switchTab('vault')">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><polyline points="21 15 16 10 5 20"/></svg>
+          <span>Vault</span>
+        </button>
+        <button class="nav-item" data-tab="records" onclick="switchTab('records')">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Records</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- iPhone Setup Modal -->
+  <div id="setup-modal" class="modal-backdrop" onclick="if(event.target===this) closeSetupModal()">
+    <div class="modal-card">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Deployment Protocol</div>
+          <h2 class="section-title">Install on iPhone Home Screen</h2>
+        </div>
+        <button class="btn btn-sm btn-ghost" onclick="closeSetupModal()">Close</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:12px;">
+        <strong>WAYNE ATHLETICS</strong> requires no App Store account or subscription. All logs and physique photos are stored privately inside your iPhone's local storage.
+      </p>
+      <ol style="padding-left:18px; font-size:0.84rem; color:var(--text-primary); display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+        <li>Host this <code>index.html</code> file on GitHub Pages, Netlify Drop, or Vercel to obtain an <code>https://</code> link.</li>
+        <li>Open that link directly in <strong>Safari</strong> on your iPhone.</li>
+        <li>Tap the <strong>Share</strong> icon in Safari's toolbar and select <strong>Add to Home Screen</strong>.</li>
+        <li>Confirm <strong>Open as Web App</strong> and tap <strong>Add</strong> to launch full-screen from your Home Screen.</li>
+      </ol>
+      <button class="btn btn-gold" style="width:100%;" onclick="closeSetupModal()">Understood</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // WAYNE ATHLETICS — LOCAL PERSISTENCE ENGINE
+    // =========================================================
+    const STORAGE_KEY = 'wayne_athletics_v1';
+
+    const DEFAULT_EXERCISES = [
+      { id: 'ex-1', name: 'Barbell Bench Press', muscle: 'Chest', equipment: 'Barbell' },
+      { id: 'ex-2', name: 'Incline Dumbbell Press', muscle: 'Chest', equipment: 'Dumbbell' },
+      { id: 'ex-3', name: 'Barbell Back Squat', muscle: 'Legs', equipment: 'Barbell' },
+      { id: 'ex-4', name: 'Romanian Deadlift', muscle: 'Legs', equipment: 'Barbell' },
+      { id: 'ex-5', name: 'Weighted Pull-Up', muscle: 'Back', equipment: 'Bodyweight' },
+      { id: 'ex-6', name: 'Chest-Supported Row', muscle: 'Back', equipment: 'Machine' },
+      { id: 'ex-7', name: 'Seated Dumbbell Shoulder Press', muscle: 'Shoulders', equipment: 'Dumbbell' },
+      { id: 'ex-8', name: 'Cable Lateral Raise', muscle: 'Shoulders', equipment: 'Cable' },
+      { id: 'ex-9', name: 'EZ-Bar Curl', muscle: 'Arms', equipment: 'Barbell' },
+      { id: 'ex-10', name: 'Overhead Cable Triceps Extension', muscle: 'Arms', equipment: 'Cable' }
+    ];
+
+    let appState = {
+      unit: 'kg',
+      exercises: [...DEFAULT_EXERCISES],
+      routines: [],
+      sessions: [],
+      bodyWeights: [],
+      activeSession: null
+    };
+
+    let draftRoutineExercises = [];
+    let timerInterval = null;
+    let timerRemaining = 90;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            unit: parsed.unit || 'kg',
+            exercises: Array.isArray(parsed.exercises) && parsed.exercises.length ? parsed.exercises : [...DEFAULT_EXERCISES],
+            routines: Array.isArray(parsed.routines) ? parsed.routines : [],
+            sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+            bodyWeights: Array.isArray(parsed.bodyWeights) ? parsed.bodyWeights : [],
+            activeSession: parsed.activeSession || null
+          };
+        }
+      } catch (e) {
+        console.error('State load error:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('State save error:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // =========================================================
+    // INDEXEDDB FOR PHYSIQUE PHOTOS
+    // =========================================================
+    const DB_NAME = 'WayneAthleticsPhotosDB';
+    const STORE_NAME = 'photos';
+    let photoRecords = [];
+
+    function openPhotoDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadPhotosFromDB() {
+      try {
+        const db = await openPhotoDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            photoRecords = (req.result || []).sort((a, b) => b.timestamp - a.timestamp);
+            resolve(photoRecords);
+          };
+          req.onerror = () => resolve([]);
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function savePhotoToDB(record) {
+      const db = await openPhotoDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deletePhotoFromDB(id) {
+      const db = await openPhotoDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+      });
+    }
+
+    // =========================================================
+    // NAVIGATION & MODALS
+    // =========================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const panel = document.getElementById('view-' + tabName);
+      if (panel) panel.classList.add('active');
+      const navBtn = document.querySelector(`.nav-item[data-tab="${tabName}"]`);
+      if (navBtn) navBtn.classList.add('active');
+      renderAll();
+    }
+
+    function switchProtocolSub(sub) {
+      document.getElementById('seg-routines').classList.toggle('active', sub === 'routines');
+      document.getElementById('seg-library').classList.toggle('active', sub === 'library');
+      document.getElementById('sub-routines').style.display = sub === 'routines' ? 'block' : 'none';
+      document.getElementById('sub-library').style.display = sub === 'library' ? 'block' : 'none';
+    }
+
+    function openSetupModal() {
+      document.getElementById('setup-modal').classList.add('open');
+    }
+
+    function closeSetupModal() {
+      document.getElementById('setup-modal').classList.remove('open');
+    }
+
+    // =========================================================
+    // WORKOUT SESSION & REST TIMER
+    // =========================================================
+    function startQuickSession(routineId = null) {
+      let title = 'Custom Training Session';
+      let blocks = [];
+
+      if (routineId) {
+        const routine = appState.routines.find(r => r.id === routineId);
+        if (routine) {
+          title = routine.name;
+          blocks = routine.items.map(item => {
+            const ex = appState.exercises.find(e => e.id === item.exerciseId);
+            const sets = [];
+            for (let i = 0; i < (item.sets || 3); i++) {
+              sets.push({ weight: '', reps: '', done: false });
+            }
+            return {
+              id: 'blk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              exerciseId: item.exerciseId,
+              name: ex ? ex.name : 'Movement',
+              sets
+            };
+          });
+        }
+      }
+
+      appState.activeSession = {
+        id: 'sess-' + Date.now(),
+        name: title,
+        startedAt: new Date().toISOString(),
+        exercises: blocks
+      };
+      saveState();
+      switchTab('session');
+      showToast('SESSION INITIATED');
+    }
+
+    function updateActiveSessionName(val) {
+      if (!appState.activeSession) return;
+      appState.activeSession.name = val || 'Training Session';
+      saveState();
+      document.getElementById('session-title-heading').textContent = appState.activeSession.name;
+    }
+
+    function addExerciseToSession() {
+      if (!appState.activeSession) {
+        startQuickSession();
+      }
+      const sel = document.getElementById('session-exercise-select');
+      const ex = appState.exercises.find(e => e.id === sel.value);
+      if (!ex) return;
+
+      appState.activeSession.exercises.push({
+        id: 'blk-' + Date.now(),
+        exerciseId: ex.id,
+        name: ex.name,
+        sets: [
+          { weight: '', reps: '', done: false },
+          { weight: '', reps: '', done: false },
+          { weight: '', reps: '', done: false }
+        ]
+      });
+      saveState();
+      renderActiveSession();
+    }
+
+    function addSetToBlock(blockIdx) {
+      const blk = appState.activeSession.exercises[blockIdx];
+      const prev = blk.sets[blk.sets.length - 1] || { weight: '', reps: '' };
+      blk.sets.push({ weight: prev.weight, reps: prev.reps, done: false });
+      saveState();
+      renderActiveSession();
+    }
+
+    function removeSetFromBlock(blockIdx, setIdx) {
+      appState.activeSession.exercises[blockIdx].sets.splice(setIdx, 1);
+      saveState();
+      renderActiveSession();
+    }
+
+    function removeBlockFromSession(blockIdx) {
+      appState.activeSession.exercises.splice(blockIdx, 1);
+      saveState();
+      renderActiveSession();
+    }
+
+    function updateSetField(blockIdx, setIdx, field, val) {
+      appState.activeSession.exercises[blockIdx].sets[setIdx][field] = val;
+      saveState();
+    }
+
+    function toggleSetDone(blockIdx, setIdx) {
+      const s = appState.activeSession.exercises[blockIdx].sets[setIdx];
+      s.done = !s.done;
+      saveState();
+      renderActiveSession();
+      if (s.done) {
+        startRestTimer(90);
+      }
+    }
+
+    function completeSession() {
+      if (!appState.activeSession) return;
+      const validExercises = appState.activeSession.exercises
+        .map(blk => ({
+          ...blk,
+          sets: blk.sets.filter(s => s.weight !== '' || s.reps !== '')
+        }))
+        .filter(blk => blk.sets.length > 0);
+
+      if (!validExercises.length) {
+        showToast('LOG AT LEAST ONE SET FIRST');
+        return;
+      }
+
+      const finished = {
+        ...appState.activeSession,
+        completedAt: new Date().toISOString(),
+        exercises: validExercises
+      };
+
+      appState.sessions.unshift(finished);
+      appState.activeSession = null;
+      stopRestTimer();
+      saveState();
+      switchTab('dashboard');
+      showToast('SESSION ARCHIVED TO VAULT');
+    }
+
+    function discardSession() {
+      if (!appState.activeSession) return;
+      appState.activeSession = null;
+      stopRestTimer();
+      saveState();
+      renderActiveSession();
+      showToast('SESSION DISCARDED');
+    }
+
+    function startRestTimer(seconds) {
+      stopRestTimer();
+      timerRemaining = seconds;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        timerRemaining--;
+        updateTimerUI();
+        if (timerRemaining <= 0) {
+          stopRestTimer();
+          showToast('RECOVERY COMPLETE — NEXT SET');
+        }
+      }, 1000);
+    }
+
+    function stopRestTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(Math.max(0, timerRemaining) / 60)).padStart(2, '0');
+      const s = String(Math.max(0, timerRemaining) % 60).padStart(2, '0');
+      document.getElementById('rest-timer-display').textContent = `${m}:${s}`;
+    }
+
+    // =========================================================
+    // ROUTINE BUILDER & EXERCISE LIBRARY
+    // =========================================================
+    function addExerciseToBuilder() {
+      const exId = document.getElementById('builder-exercise-select').value;
+      const sets = parseInt(document.getElementById('builder-target-sets').value, 10) || 3;
+      const ex = appState.exercises.find(e => e.id === exId);
+      if (!ex) return;
+      draftRoutineExercises.push({ exerciseId: ex.id, name: ex.name, sets });
+      renderBuilderDraft();
+    }
+
+    function removeBuilderItem(idx) {
+      draftRoutineExercises.splice(idx, 1);
+      renderBuilderDraft();
+    }
+
+    function saveRoutine() {
+      const name = document.getElementById('new-routine-name').value.trim();
+      if (!name) {
+        showToast('ENTER ROUTINE TITLE');
+        return;
+      }
+      if (!draftRoutineExercises.length) {
+        showToast('INCLUDE AT LEAST ONE MOVEMENT');
+        return;
+      }
+      appState.routines.unshift({
+        id: 'rtn-' + Date.now(),
+        name,
+        items: [...draftRoutineExercises]
+      });
+      document.getElementById('new-routine-name').value = '';
+      draftRoutineExercises = [];
+      saveState();
+      renderAll();
+      showToast('PROTOCOL SAVED');
+    }
+
+    function deleteRoutine(id) {
+      appState.routines = appState.routines.filter(r => r.id !== id);
+      saveState();
+      renderAll();
+      showToast('PROTOCOL REMOVED');
+    }
+
+    function addLibraryExercise() {
+      const name = document.getElementById('new-ex-name').value.trim();
+      const muscle = document.getElementById('new-ex-muscle').value;
+      const equipment = document.getElementById('new-ex-equip').value;
+      if (!name) {
+        showToast('ENTER EXERCISE NAME');
+        return;
+      }
+      appState.exercises.unshift({
+        id: 'ex-' + Date.now(),
+        name,
+        muscle,
+        equipment
+      });
+      document.getElementById('new-ex-name').value = '';
+      saveState();
+      renderAll();
+      showToast('MOVEMENT REGISTERED');
+    }
+
+    function deleteLibraryExercise(id) {
+      appState.exercises = appState.exercises.filter(e => e.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================
+    // BODY WEIGHT & PHYSIQUE PHOTOS
+    // =========================================================
+    function changeWeightUnit(unit) {
+      appState.unit = unit;
+      saveState();
+      renderAll();
+    }
+
+    function logBodyWeight() {
+      const val = parseFloat(document.getElementById('bw-input').value);
+      const dateVal = document.getElementById('bw-date').value || new Date().toISOString().slice(0, 10);
+      if (isNaN(val) || val <= 0) {
+        showToast('ENTER VALID BODY MASS');
+        return;
+      }
+      appState.bodyWeights.push({
+        id: 'bw-' + Date.now(),
+        date: dateVal,
+        weight: val,
+        unit: appState.unit
+      });
+      appState.bodyWeights.sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById('bw-input').value = '';
+      saveState();
+      renderAll();
+      showToast('BIOMETRIC MASS LOGGED');
+    }
+
+    function deleteBodyWeight(id) {
+      appState.bodyWeights = appState.bodyWeights.filter(w => w.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    async function uploadPhysiquePhoto() {
+      const fileInput = document.getElementById('physique-file');
+      const pose = document.getElementById('physique-pose').value;
+      const note = document.getElementById('physique-note').value.trim();
+      const file = fileInput.files[0];
+      if (!file) {
+        showToast('SELECT AN IMAGE FIRST');
+        return;
+      }
+
+      const compressedDataUrl = await compressImage(file, 900, 0.82);
+      const latestBW = appState.bodyWeights[appState.bodyWeights.length - 1];
+      const record = {
+        id: 'img-' + Date.now(),
+        timestamp: Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        pose,
+        note,
+        weightTag: latestBW ? `${latestBW.weight} ${latestBW.unit}` : '',
+        dataUrl: compressedDataUrl
+      };
+
+      await savePhotoToDB(record);
+      await loadPhotosFromDB();
+      fileInput.value = '';
+      document.getElementById('physique-note').value = '';
+      renderPhotos();
+      showToast('PHYSIQUE PHOTO ARCHIVED');
+    }
+
+    function compressImage(file, maxDim, quality) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function removePhysiquePhoto(id) {
+      await deletePhotoFromDB(id);
+      await loadPhotosFromDB();
+      renderPhotos();
+      showToast('PHOTO REMOVED');
+    }
+
+    // =========================================================
+    // ANALYTICS, CHARTS & BACKUP
+    // =========================================================
+    function computePRs() {
+      const prs = {};
+      appState.sessions.forEach(sess => {
+        sess.exercises.forEach(blk => {
+          blk.sets.forEach(s => {
+            const w = parseFloat(s.weight);
+            const r = parseInt(s.reps, 10) || 0;
+            if (!isNaN(w) && w > 0) {
+              if (!prs[blk.name] || w > prs[blk.name].weight) {
+                prs[blk.name] = {
+                  name: blk.name,
+                  weight: w,
+                  reps: r,
+                  date: (sess.completedAt || sess.startedAt).slice(0, 10)
+                };
+              }
+            }
+          });
+        });
+      });
+      return Object.values(prs).sort((a, b) => b.weight - a.weight);
+    }
+
+    function renderSVGLineChart(containerId, points, unitSuffix) {
+      const el = document.getElementById(containerId);
+      if (!points || points.length === 0) {
+        el.innerHTML = `<div class="empty-state">Insufficient telemetry points. Log at least one entry to plot trajectory.</div>`;
+        return;
+      }
+
+      const width = 640;
+      const height = 190;
+      const pad = 28;
+      const vals = points.map(p => p.value);
+      let minV = Math.min(...vals);
+      let maxV = Math.max(...vals);
+      if (minV === maxV) {
+        minV -= 5;
+        maxV += 5;
+      }
+
+      const coords = points.map((p, i) => {
+        const x = points.length === 1
+          ? width / 2
+          : pad + (i / (points.length - 1)) * (width - pad * 2);
+        const y = height - pad - ((p.value - minV) / (maxV - minV)) * (height - pad * 2);
+        return { x, y, label: p.label, value: p.value };
+      });
+
+      const polyline = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const circles = coords.map(c => `
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#C5A059" stroke="#0A0A0C" stroke-width="1.5"/>
+        <text x="${c.x.toFixed(1)}" y="${(c.y - 10).toFixed(1)}" fill="#F2EFE9" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle">${c.value}${unitSuffix}</text>
+      `).join('');
+
+      el.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" style="width:100%; height:auto; display:block;">
+          <line x1="${pad}" y1="${height - pad}" x2="${width - pad}" y2="${height - pad}" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <line x1="${pad}" y1="${pad}" x2="${width - pad}" y2="${pad}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" stroke-width="1"/>
+          ${coords.length > 1 ? `<polyline fill="none" stroke="#C5A059" stroke-width="2.2" points="${polyline}"/>` : ''}
+          ${circles}
+        </svg>
+      `;
+    }
+
+    function exportBackupJSON() {
+      const payload = JSON.stringify(appState, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `wayne-athletics-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON BACKUP EXPORTED');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && typeof imported === 'object') {
+            appState = {
+              unit: imported.unit || 'kg',
+              exercises: imported.exercises || [...DEFAULT_EXERCISES],
+              routines: imported.routines || [],
+              sessions: imported.sessions || [],
+              bodyWeights: imported.bodyWeights || [],
+              activeSession: imported.activeSession || null
+            };
+            saveState();
+            renderAll();
+            showToast('BACKUP RESTORED');
+          }
+        } catch (err) {
+          showToast('INVALID BACKUP FILE');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function purgeAllData() {
+      if (!confirm('Purge all locally stored sessions, routines, body weight entries, and photos?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      const db = await openPhotoDB();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).clear();
+      appState = {
+        unit: 'kg',
+        exercises: [...DEFAULT_EXERCISES],
+        routines: [],
+        sessions: [],
+        bodyWeights: [],
+        activeSession: null
+      };
+      photoRecords = [];
+      renderAll();
+      showToast('VAULT PURGED');
+    }
+
+    // =========================================================
+    // RENDER PIPELINE
+    // =========================================================
+    function renderAll() {
+      document.querySelectorAll('.unit-label').forEach(el => el.textContent = appState.unit);
+      document.getElementById('dash-weight-unit').textContent = appState.unit;
+      document.getElementById('weight-unit-select').value = appState.unit;
+
+      populateExerciseDropdowns();
+      renderDashboard();
+      renderActiveSession();
+      renderProtocols();
+      renderBodyWeight();
+      renderPhotos();
+      renderRecords();
+    }
+
+    function populateExerciseDropdowns() {
+      const optionsHtml = appState.exercises
+        .map(ex => `<option value="${ex.id}">${ex.name} (${ex.muscle})</option>`)
+        .join('');
+      ['session-exercise-select', 'builder-exercise-select'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = optionsHtml;
+      });
+
+      const chartSel = document.getElementById('chart-exercise-select');
+      if (chartSel) {
+        const current = chartSel.value;
+        chartSel.innerHTML = appState.exercises
+          .map(ex => `<option value="${ex.name}">${ex.name}</option>`)
+          .join('');
+        if (current) chartSel.value = current;
+      }
+    }
+
+    function renderDashboard() {
+      const latestBW = appState.bodyWeights[appState.bodyWeights.length - 1];
+      const prevBW = appState.bodyWeights[appState.bodyWeights.length - 2];
+      document.getElementById('dash-weight').textContent = latestBW ? latestBW.weight.toFixed(1) : '—';
+      if (latestBW && prevBW) {
+        const diff = (latestBW.weight - prevBW.weight).toFixed(1);
+        document.getElementById('dash-weight-delta').textContent = `${diff >= 0 ? '+' : ''}${diff} ${appState.unit} since prior weigh-in`;
+      } else if (latestBW) {
+        document.getElementById('dash-weight-delta').textContent = `Logged ${latestBW.date}`;
+      } else {
+        document.getElementById('dash-weight-delta').textContent = 'No weigh-in logged';
+      }
+
+      document.getElementById('dash-sessions').textContent = appState.sessions.length;
+      document.getElementById('dash-last-session').textContent = appState.sessions[0]
+        ? `Last: ${(appState.sessions[0].completedAt || '').slice(0, 10)}`
+        : 'Awaiting deployment';
+
+      let totalVol = 0;
+      appState.sessions.forEach(sess => {
+        sess.exercises.forEach(blk => {
+          blk.sets.forEach(s => {
+            const w = parseFloat(s.weight) || 0;
+            const r = parseInt(s.reps, 10) || 0;
+            totalVol += w * r;
+          });
+        });
+      });
+      document.getElementById('dash-volume').textContent = Math.round(totalVol).toLocaleString();
+
+      const prs = computePRs();
+      document.getElementById('dash-prs').textContent = prs.length;
+
+      // Alfred dynamic briefing
+      const briefingEl = document.getElementById('alfred-briefing');
+      if (appState.activeSession) {
+        briefingEl.textContent = `"Active protocol '${appState.activeSession.name}' is currently in progress. Shall we resume logging?"`;
+      } else if (appState.sessions.length > 0) {
+        briefingEl.textContent = `"${appState.sessions.length} training sessions archived and ${prs.length} peak lifts verified. Your telemetry remains strictly private on this device."`;
+      } else {
+        briefingEl.textContent = `"All systems calibrated and awaiting your first session, sir. Your records remain strictly local on this device."`;
+      }
+
+      // Quick launch routines
+      const dashRoutines = document.getElementById('dash-routines-list');
+      if (!appState.routines.length) {
+        dashRoutines.innerHTML = `<div class="empty-state">No custom routines saved yet. Build a protocol under <strong>Protocols</strong> or start a blank session above.</div>`;
+      } else {
+        dashRoutines.innerHTML = appState.routines.map(r => `
+          <div class="list-item">
+            <div>
+              <div style="font-weight:500;">${r.name}</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary);">${r.items.length} movements</div>
+            </div>
+            <button class="btn btn-sm btn-gold" onclick="startQuickSession('${r.id}')">Deploy</button>
+          </div>
+        `).join('');
+      }
+
+      // Recent sessions
+      const recentEl = document.getElementById('dash-recent-sessions');
+      if (!appState.sessions.length) {
+        recentEl.innerHTML = `<div class="empty-state">No completed sessions recorded yet.</div>`;
+      } else {
+        recentEl.innerHTML = appState.sessions.slice(0, 3).map(s => `
+          <div class="list-item">
+            <div>
+              <div style="font-weight:500;">${s.name}</div>
+              <div style="font-size:0.74rem; color:var(--text-secondary);">${(s.completedAt || s.startedAt).slice(0, 10)} · ${s.exercises.length} exercises</div>
+            </div>
+            <span class="pill">Verified</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderActiveSession() {
+      const container = document.getElementById('active-exercises-container');
+      const nameInput = document.getElementById('active-session-name');
+      const heading = document.getElementById('session-title-heading');
+
+      if (!appState.activeSession) {
+        heading.textContent = 'No Active Session';
+        nameInput.value = '';
+        container.innerHTML = `
+          <div class="empty-state">
+            No training session is currently active.<br/><br/>
+            <button class="btn btn-gold" onclick="startQuickSession()">Initiate Training Session</button>
+          </div>
+        `;
+        return;
+      }
+
+      heading.textContent = appState.activeSession.name;
+      nameInput.value = appState.activeSession.name;
+
+      if (!appState.activeSession.exercises.length) {
+        container.innerHTML = `<div class="empty-state">Select a movement from the dropdown above to begin logging sets.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.activeSession.exercises.map((blk, bIdx) => `
+        <div class="exercise-block">
+          <div class="exercise-block-head">
+            <div>
+              <span class="eyebrow">Movement 0${bIdx + 1}</span>
+              <div style="font-weight:600; font-size:1rem;">${blk.name}</div>
+            </div>
+            <button class="btn btn-sm btn-ghost" onclick="removeBlockFromSession(${bIdx})">Remove</button>
+          </div>
+          <div class="set-table-head">
+            <div>Set</div>
+            <div>Load (${appState.unit})</div>
+            <div>Reps</div>
+            <div>Log</div>
+            <div></div>
+          </div>
+          ${blk.sets.map((s, sIdx) => `
+            <div class="set-row">
+              <div class="set-num">${sIdx + 1}</div>
+              <input type="number" step="0.5" class="mono-input" placeholder="0" value="${s.weight}" onchange="updateSetField(${bIdx}, ${sIdx}, 'weight', this.value)" />
+              <input type="number" class="mono-input" placeholder="0" value="${s.reps}" onchange="updateSetField(${bIdx}, ${sIdx}, 'reps', this.value)" />
+              <button class="check-btn ${s.done ? 'done' : ''}" onclick="toggleSetDone(${bIdx}, ${sIdx})">${s.done ? '✓' : '—'}</button>
+              <button class="btn btn-sm btn-ghost" style="padding:4px;" onclick="removeSetFromBlock(${bIdx}, ${sIdx})">×</button>
+            </div>
+          `).join('')}
+          <button class="btn btn-sm" style="width:100%; margin-top:8px;" onclick="addSetToBlock(${bIdx})">+ Add Set</button>
+        </div>
+      `).join('');
+    }
+
+    function renderProtocols() {
+      renderBuilderDraft();
+
+      const routinesEl = document.getElementById('saved-routines-list');
+      if (!appState.routines.length) {
+        routinesEl.innerHTML = `<div class="empty-state">No saved routines yet. Assemble your first blueprint above.</div>`;
+      } else {
+        routinesEl.innerHTML = appState.routines.map(r => `
+          <div class="list-item">
+            <div>
+              <div style="font-weight:500;">${r.name}</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary);">
+                ${r.items.map(i => `${i.name} (${i.sets}×)`).join(' · ')}
+              </div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm btn-gold" onclick="startQuickSession('${r.id}')">Start</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteRoutine('${r.id}')">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('library-count').textContent = appState.exercises.length;
+      const libEl = document.getElementById('exercise-library-list');
+      libEl.innerHTML = appState.exercises.map(ex => `
+        <div class="list-item">
+          <div>
+            <div style="font-weight:500;">${ex.name}</div>
+            <div style="font-size:0.74rem; color:var(--text-secondary);">${ex.muscle} · ${ex.equipment}</div>
+          </div>
+          <button class="btn btn-sm btn-ghost" onclick="deleteLibraryExercise('${ex.id}')">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function renderBuilderDraft() {
+      const el = document.getElementById('builder-draft-list');
+      if (!draftRoutineExercises.length) {
+        el.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted);">No movements added to this routine blueprint yet.</div>`;
+        return;
+      }
+      el.innerHTML = draftRoutineExercises.map((item, idx) => `
+        <div class="list-item">
+          <div>${item.name} <span class="pill">${item.sets} Sets</span></div>
+          <button class="btn btn-sm btn-ghost" onclick="removeBuilderItem(${idx})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function renderBodyWeight() {
+      const dateInput = document.getElementById('bw-date');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+
+      const listEl = document.getElementById('bw-history-list');
+      if (!appState.bodyWeights.length) {
+        listEl.innerHTML = `<div class="empty-state">No body mass entries recorded yet.</div>`;
+        return;
+      }
+
+      const reversed = [...appState.bodyWeights].reverse();
+      listEl.innerHTML = reversed.slice(0, 8).map(entry => `
+        <div class="list-item">
+          <div>
+            <span style="font-family:var(--font-mono); font-weight:600; color:var(--gold-bright);">${entry.weight.toFixed(1)} ${entry.unit}</span>
+            <span style="font-size:0.75rem; color:var(--text-secondary); margin-left:10px;">${entry.date}</span>
+          </div>
+          <button class="btn btn-sm btn-ghost" onclick="deleteBodyWeight('${entry.id}')">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function renderPhotos() {
+      const gallery = document.getElementById('physique-gallery');
+      const compareSec = document.getElementById('photo-compare-section');
+
+      if (!photoRecords.length) {
+        compareSec.style.display = 'none';
+        gallery.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No physique photos archived yet. Upload a progress photo above—stored strictly in your device's local IndexedDB vault.</div>`;
+        return;
+      }
+
+      if (photoRecords.length >= 2) {
+        compareSec.style.display = 'block';
+        const leftSel = document.getElementById('compare-left-select');
+        const rightSel = document.getElementById('compare-right-select');
+        const opts = photoRecords.map((p, idx) => `<option value="${idx}">${p.date} — ${p.pose}</option>`).join('');
+        const prevL = leftSel.value;
+        const prevR = rightSel.value;
+        leftSel.innerHTML = opts;
+        rightSel.innerHTML = opts;
+        leftSel.value = prevL !== '' ? prevL : String(photoRecords.length - 1);
+        rightSel.value = prevR !== '' ? prevR : '0';
+        renderPhotoComparison();
+      } else {
+        compareSec.style.display = 'none';
+      }
+
+      gallery.innerHTML = photoRecords.map(p => `
+        <div class="photo-card">
+          <img src="${p.dataUrl}" alt="${p.pose}" />
+          <div class="photo-meta">
+            <div style="font-weight:600; color:var(--gold-primary);">${p.pose}</div>
+            <div style="color:var(--text-secondary); font-family:var(--font-mono); font-size:0.7rem;">${p.date} ${p.weightTag ? '· ' + p.weightTag : ''}</div>
+            ${p.note ? `<div style="color:var(--text-muted); margin-top:2px;">${p.note}</div>` : ''}
+            <button class="btn btn-sm btn-ghost" style="width:100%; margin-top:6px;" onclick="removePhysiquePhoto('${p.id}')">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPhotoComparison() {
+      const lIdx = parseInt(document.getElementById('compare-left-select').value, 10) || 0;
+      const rIdx = parseInt(document.getElementById('compare-right-select').value, 10) || 0;
+      const left = photoRecords[lIdx];
+      const right = photoRecords[rIdx];
+      if (!left || !right) return;
+
+      document.getElementById('compare-display').innerHTML = `
+        <div class="compare-slot">
+          <img src="${left.dataUrl}" alt="${left.pose}" />
+          <div class="photo-meta">${left.date} · ${left.pose}</div>
+        </div>
+        <div class="compare-slot">
+          <img src="${right.dataUrl}" alt="${right.pose}" />
+          <div class="photo-meta">${right.date} · ${right.pose}</div>
+        </div>
+      `;
+    }
+
+    function renderRecords() {
+      // Body weight chart
+      const bwPoints = appState.bodyWeights.map(w => ({
+        label: w.date,
+        value: w.weight
+      }));
+      renderSVGLineChart('weight-chart-container', bwPoints, ` ${appState.unit}`);
+
+      renderStrengthChart();
+
+      // Personal records
+      const prs = computePRs();
+      const prEl = document.getElementById('pr-list');
+      if (!prs.length) {
+        prEl.innerHTML = `<div class="empty-state">No personal records established yet. Complete a workout with logged weights to populate the Hall of Records.</div>`;
+      } else {
+        prEl.innerHTML = prs.map(pr => `
+          <div class="list-item">
+            <div>
+              <div style="font-weight:500;">${pr.name}</div>
+              <div style="font-size:0.74rem; color:var(--text-secondary);">Achieved ${pr.date} · ${pr.reps} reps</div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:1.05rem; font-weight:600; color:var(--gold-bright);">
+              ${pr.weight} ${appState.unit}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Full workout history
+      const histEl = document.getElementById('full-history-list');
+      if (!appState.sessions.length) {
+        histEl.innerHTML = `<div class="empty-state">No archived workouts yet.</div>`;
+      } else {
+        histEl.innerHTML = appState.sessions.map(s => `
+          <div class="list-item" style="flex-direction:column; align-items:flex-start;">
+            <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+              <strong>${s.name}</strong>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--gold-primary);">${(s.completedAt || s.startedAt).slice(0, 10)}</span>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">
+              ${s.exercises.map(ex => `${ex.name}: ${ex.sets.map(st => `${st.weight || 0}${appState.unit}×${st.reps || 0}`).join(', ')}`).join(' | ')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderStrengthChart() {
+      const selectedEx = document.getElementById('chart-exercise-select').value;
+      const points = [];
+      const chrono = [...appState.sessions].reverse();
+      chrono.forEach(sess => {
+        const match = sess.exercises.find(e => e.name === selectedEx);
+        if (match) {
+          const maxW = Math.max(...match.sets.map(s => parseFloat(s.weight) || 0));
+          if (maxW > 0) {
+            points.push({
+              label: (sess.completedAt || sess.startedAt).slice(0, 10),
+              value: maxW
+            });
+          }
+        }
+      });
+      renderSVGLineChart('strength-chart-container', points, ` ${appState.unit}`);
+    }
+
+    // Boot
+    (async function init() {
+      loadState();
+      await loadPhotosFromDB();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
